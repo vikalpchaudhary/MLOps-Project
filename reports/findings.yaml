@@ -1,48 +1,39 @@
-# MP187 findings --- fill in every value, keep every key.
-# The marking tool reads this file. Write null only where the comment says so.
-# Use the exact column names and group values from your data files.
-
-group_id: "G046"          # your group id, e.g. "G042"
-problem_id: "MP187"
-
+group_id: G046
+problem_id: MP187
 data_issues:
-  # For each of the 7 kinds: present: true or false.
-  # If present is false, leave the other values as null.
   leaking_column:
     present: true
-    column: delay_logged_by_conductor           # the column that must not be used as a feature
+    column: delay_logged_by_conductor
   unit_mixup:
     present: true
-    column: driver_exp_yr           # the column recorded in a different unit
-    group_value: North      # the value of depot_zone whose rows are affected
-    factor: 12           # wrong value = right value x factor
+    column: driver_exp_yr
+    group_value: North
+    factor: 12
   sentinel_value:
     present: false
     column: null
-    value: null            # the special number typed instead of a blank
-    count: null            # how many rows have it
+    value: null
+    count: null
   duplicate_rows:
     present: true
-    count: 57            # number of EXTRA copies (rows you would delete)
+    count: 57
   stuck_sensor:
     present: false
     column: null
-    start_date: null       # first date with the stuck value, YYYY-MM-DD
-    end_date: null         # last date with the stuck value, YYYY-MM-DD
+    start_date: null
+    end_date: null
   target_typos:
     present: true
-    count: 8            # rows whose target was typed 10 times too big
+    count: 8
   spelling_variants:
     present: false
     column: null
-    true_levels: null      # how many real categories there are after cleaning
-
+    true_levels: null
 tracking:
-  experiment_name: "MP187 City Bus Delay"
-  best_run_id: "753f1def73ca4c9fbb057b2a72e69634"
-  registered_model_name: "mp187-city-bus-delay"
-  champion_version: 1
-
+  experiment_name: MP187 City Bus Delay
+  best_run_id: 753f1def73ca4c9fbb057b2a72e69634
+  registered_model_name: mp187-city-bus-delay
+  champion_version: 2
 monitoring:
   psi:
     route_km: 0.02699953258229176
@@ -53,10 +44,10 @@ monitoring:
     driver_exp_yr: 0.03163960060461738
   most_drifted_feature: temp_c
   mae_by_group:
-    'North': 1.5504019146977248
-    'South': 9.726168421332831
-    'East': 2.1866513382147854
+    North: 1.5504019146977248
+    South: 9.726168421332831
+    East: 2.1866513382147854
   worst_served_group: South
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+  mae_v1_on_check: 3.3540037426071154
+  mae_v2_on_check: 2.955749836415505
+  decision: promote
